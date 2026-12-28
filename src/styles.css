@@ -72,6 +72,9 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-campus-blue: var(--campus-blue);
+  --color-campus-soft: var(--campus-soft);
+  --color-campus-line: var(--campus-line);
 }
 
 :root {
@@ -108,6 +111,11 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
+  --campus-blue: oklch(0.62 0.14 235);
+  --campus-soft: oklch(0.96 0.025 232);
+  --campus-line: oklch(0.91 0.025 235);
+  --status-found: oklch(0.57 0.13 160);
+  --status-lost: oklch(0.62 0.14 55);
 }
 
 .dark {
@@ -144,6 +152,11 @@
   --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.551 0.027 264.364);
+  --campus-blue: oklch(0.73 0.12 230);
+  --campus-soft: oklch(0.23 0.035 255);
+  --campus-line: oklch(0.32 0.035 255);
+  --status-found: oklch(0.72 0.13 160);
+  --status-lost: oklch(0.77 0.14 65);
 }
 
 @layer base {
@@ -154,5 +167,33 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
+}
+
+@layer components {
+  .page-wrap { width: min(100% - 3rem, 76rem); margin-inline: auto; }
+  .site-header { border-bottom: 1px solid var(--campus-line); background: color-mix(in oklab, var(--background) 94%, transparent); }
+  .brand-mark { display: grid; place-items: center; width: 2.45rem; height: 2.45rem; border-radius: .85rem; background: var(--primary); color: var(--primary-foreground); }
+  .eyebrow { color: var(--campus-blue); font-size: .72rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+  .hero-wash { background: radial-gradient(ellipse at 87% 14%, color-mix(in oklab, var(--campus-blue) 13%, transparent), transparent 34%), linear-gradient(180deg, var(--background), color-mix(in oklab, var(--campus-soft) 46%, var(--background))); }
+  .item-art { display: grid; place-items: center; overflow: hidden; position: relative; isolation: isolate; background: var(--campus-soft); color: var(--primary); }
+  .item-art::before, .item-art::after { content: ""; position: absolute; z-index: -1; border-radius: 999px; background: color-mix(in oklab, var(--campus-blue) 14%, transparent); }
+  .item-art::before { width: 9rem; height: 9rem; right: -2.5rem; top: -3.4rem; }
+  .item-art::after { width: 5.5rem; height: 5.5rem; left: -1.6rem; bottom: -2.8rem; }
+  .item-art[data-artwork="Electronics"] { background: color-mix(in oklab, var(--campus-soft) 78%, oklch(0.91 0.055 250)); }
+  .item-art[data-artwork="Bags"] { background: color-mix(in oklab, var(--campus-soft) 75%, oklch(0.92 0.05 45)); }
+  .item-art[data-artwork="Documents and ID Cards"] { background: color-mix(in oklab, var(--campus-soft) 72%, oklch(0.92 0.06 190)); }
+  .item-art[data-artwork="Books and Stationery"] { background: color-mix(in oklab, var(--campus-soft) 76%, oklch(0.92 0.06 80)); }
+  .item-art[data-artwork="Keys"] { background: color-mix(in oklab, var(--campus-soft) 78%, oklch(0.91 0.055 300)); }
+  .item-art[data-artwork="Water Bottles"] { background: color-mix(in oklab, var(--campus-soft) 68%, oklch(0.91 0.07 215)); }
+  .status-pill[data-status="found"] { color: var(--status-found); background: color-mix(in oklab, var(--status-found) 12%, var(--card)); }
+  .status-pill[data-status="lost"] { color: var(--status-lost); background: color-mix(in oklab, var(--status-lost) 12%, var(--card)); }
+  .status-pill[data-status="reunited"] { color: var(--primary); background: var(--secondary); }
+  .surface-card { border: 1px solid var(--border); background: var(--card); box-shadow: 0 10px 30px -26px color-mix(in oklab, var(--primary) 36%, transparent); }
+  .focus-ring:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+}
+
+@media (max-width: 640px) {
+  .page-wrap { width: min(100% - 1.5rem, 76rem); }
 }
